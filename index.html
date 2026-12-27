@@ -59,6 +59,26 @@ canvas#game.nocur{cursor:none}
 .next b{color:var(--acc)}
 .gear{font-size:13px;color:var(--dim)}
 .btns{display:flex;flex-direction:column;gap:9px;align-items:center}
+/* short, wide windows (small game-portal frames): compact menu so everything fits */
+@media (min-aspect-ratio:6/5) and (max-height:640px){
+  #ov{gap:7px;padding:10px 12px;justify-content:safe center}
+  #ov h2{font-size:26px}
+  #ov p{font-size:13px;line-height:1.35;max-width:none}
+  #ov .legend{font-size:11px;gap:2px 9px}
+  #ov .legend i{width:19px;height:19px;font-size:11px}
+  #ov .next{font-size:12px;line-height:1.35;padding:5px 10px}
+  #ov .gear{font-size:12px;line-height:1.3}
+  #ov .btns{display:grid;grid-template-columns:auto auto;gap:7px;justify-content:center}
+  #ov .pri,#ov .sec{grid-column:1/-1;justify-self:center;height:42px}
+  #ov .sm{height:34px;font-size:12px;padding:0 10px;white-space:nowrap}
+}
+@media (min-aspect-ratio:6/5) and (max-height:480px){
+  #ov{gap:5px;padding:6px 10px}
+  #ov h2{font-size:22px}
+  #ov p{font-size:12px;line-height:1.25}
+  #ov .pri,#ov .sec{height:36px}
+  #ov .sm{height:30px;font-size:11px;padding:0 8px}
+}
 </style>
 <style>
 .hg{justify-content:flex-start;background:#05060ff5;padding:16px 14px 20px;gap:12px}
@@ -1070,8 +1090,9 @@ function pollPad(dt){
 let drag=null;
 const toGameX=cx=>{const r=cv.getBoundingClientRect();return clamp((cx-r.left)*W/r.width,18,W-18);};
 cv.addEventListener('pointerdown',e=>{if(state!=='play'||!ship)return;if(e.pointerType==='mouse'){inp='mouse';mouseX=toGameX(e.clientX);return;}inp='touch';mouseX=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}drag={px:e.clientX,sx:ship.x};});
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(state==='play'&&ship){inp='mouse';mouseX=toGameX(e.clientX);}return;}if(!drag)return;const r=cv.getBoundingClientRect();ship.x=clamp(drag.sx+(e.clientX-drag.px)*W/r.width*SENS[save.sens][1],18,W-18);});
-cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')mouseX=null;});
+/* mouse steers from anywhere in the window, so sliding past the play area doesn't stop the ship */
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&state==='play'&&ship){inp='mouse';mouseX=toGameX(e.clientX);}});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||!drag)return;const r=cv.getBoundingClientRect();ship.x=clamp(drag.sx+(e.clientX-drag.px)*W/r.width*SENS[save.sens][1],18,W-18);});
 const endDrag=()=>{drag=null;};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 
