@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Nova Swarm</title>
+<title>Nova Wyrm</title>
 <link href="fonts.css" rel="stylesheet">
 <script>if(!window.Capacitor){var cgs=document.createElement('script');cgs.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';cgs.async=true;cgs.id='cgsdk';document.head.appendChild(cgs);}</script>
 <style>
@@ -27,7 +27,7 @@ h1{font:400 22px/1 Audiowide,sans-serif;margin:0;background:linear-gradient(90de
 .core i{width:12px;height:12px;transform:rotate(45deg);background:linear-gradient(135deg,#fff3b0,#ffd23f 50%,#ff7a3d);border-radius:2px;box-shadow:0 0 8px #ffd23f88;display:inline-block}
 </style>
 <header>
-  <h1>Nova Swarm</h1>
+  <h1>Nova Wyrm</h1>
   <div class="tb">
     <span class="core" title="Cores"><i></i><span id="coresTop">0</span></span>
     <button id="snd" aria-label="Sound on" title="Sound"><svg viewBox="0 0 24 24"><path id="sndI" d="M4 9h4l5-4v14l-5-4H4zM16 8a5 5 0 0 1 0 8l-1-1.4a3.3 3.3 0 0 0 0-5.2z"/></svg></button>
@@ -106,7 +106,7 @@ canvas#game.nocur{cursor:none}
 <div class="stage" id="stage">
   <canvas id="game" aria-label="Game screen"></canvas>
   <div class="ov" id="ov">
-    <h2 id="ovT">Nova Swarm</h2>
+    <h2 id="ovT">Nova Wyrm</h2>
     <p id="ovP">Drag the thumb pad, move the mouse, or use the arrow keys or a controller stick to fly. Your ship fires on its own. Break meteors for power-ups. They stack, but wear off, so keep grabbing more! Watch out for tractor beams.</p>
     <div class="legend" id="leg">
       <span><i style="background:#ffd23f">R</i>Rapid</span>
@@ -1038,7 +1038,7 @@ function gameOver(){
 function pause(){if(state!=='play')return;state='pause';music(null);show('Paused','Take a breather.','Resume',false,false);}
 go.addEventListener('click',play);
 $('quit').addEventListener('click',()=>{if(state!=='pause')return;const earned=Math.floor(score/10);save.cores+=earned;persist();state='title';shots=[];bombs=[];foes=[];boss=null;meteors=[];caps=[];parts=[];env.cur=0;env.prev=0;env.mix=1;env.warp=0;music('menu');
-  show('Nova Swarm',`Run ended at sector ${sector}. Score <b>${score}</b> · <b style="color:var(--acc)">+${earned+runCores} cores</b>`,'Play',true,true);});
+  show('Nova Wyrm',`Run ended at sector ${sector}. Score <b>${score}</b> · <b style="color:var(--acc)">+${earned+runCores} cores</b>`,'Play',true,true);});
 $('pz').addEventListener('click',()=>{if(state==='play')pause();else if(state==='pause')play();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();for(const k in MUS)MUS[k].pause();}else if(mWant&&!muted&&!CG.mute){const a=MUS[mWant];try{const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}});
 /* Android back button (only inside the app) */
